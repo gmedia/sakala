@@ -199,7 +199,7 @@ Console v0.13.0 dan yang lebih baru membaca kelima variabel ini setiap kali cont
 
 ## Dokumen hukum
 
-Saat mendaftar, setiap akun menerima syarat layanan dan kebijakan penggunaan wajar, dan mengakui pemberitahuan privasi. API mencatat versi yang diterima (`legal_acceptances`) dan melaporkannya ke Console. Di instalasi ini versi itu ditetapkan di `api.env`: `syarat-v1`, `penggunaan-wajar-v1`, dan `privasi-v1`, tanpa tanggal berlaku. Sejak v0.11.0, default API sendiri mengikuti pemberitahuan privasi Sakala hosted, `privasi-v2`, yang berlaku di sana mulai 30 November 2026 00.00 WIB. Tanpa nilai di `api.env`, instalasi self-host ikut berganti versi pada tanggal itu walaupun dokumen privasinya bukan milikmu.
+Saat mendaftar, setiap akun menerima syarat layanan dan kebijakan penggunaan wajar, dan mengakui pemberitahuan privasi. API mencatat versi yang diterima (`legal_acceptances`) dan melaporkannya ke Console. Di instalasi ini versi itu ditetapkan di `api.env`: `syarat-v1`, `penggunaan-wajar-v1`, dan `privasi-v1`, tanpa tanggal berlaku. Default API sendiri mengikuti pemberitahuan privasi Sakala hosted: `privasi-v2` sejak v0.11.0 (berlaku di sana mulai 30 November 2026 00.00 WIB) dan `privasi-v3` sejak v0.13.1 (mulai 7 Desember 2026 00.00 WIB). Tanpa nilai di `api.env`, instalasi self-host ikut berganti versi pada tanggal itu walaupun dokumen privasinya bukan milikmu.
 
 Sebagai pengelola instalasi, kamu yang bertanggung jawab atas data pengguna di server ini. Kalau kamu menerbitkan dokumen sendiri:
 

@@ -96,7 +96,7 @@ jq -e '.runtimes.runsc.runtimeArgs == ["--platform=systrap", "--overlay2=root:se
 contains /etc/sakala/sakala.env 'SAKALA_GVISOR_OVERLAY_SIZE=1g'
 grep -q '^SAKALA_IMAGE_GC_MAX_AGE_SECONDS=' /etc/sakala/agent.env && fail "agent.env still sets SAKALA_IMAGE_GC_MAX_AGE_SECONDS" || pass "agent.env does not set SAKALA_IMAGE_GC_MAX_AGE_SECONDS (ignored since agent v0.16.0)"
 contains /etc/sakala/agent.env 'SAKALA_PUBLIC_CONSOLE_URL=https://app.sakala.example.com'
-# Hosted Sakala's privasi-v2 date does not reach a self-hosted installation.
+# Hosted Sakala's privacy notice dates (privasi-v2, privasi-v3) do not reach a self-hosted installation.
 contains /etc/sakala/secrets/api.env 'SAKALA_LEGAL_PRIVACY_NOTICE_VERSION=privasi-v1'
 grep -qx 'SAKALA_LEGAL_PRIVACY_NOTICE_EFFECTIVE_AT=' /etc/sakala/secrets/api.env &&
     pass "api.env sets no effective date for the privacy notice" || fail "api.env has another privacy notice effective date"
