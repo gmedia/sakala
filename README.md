@@ -116,6 +116,21 @@ sudo ./upgrade.sh
 
 `upgrade.sh` membackup dulu dan berhenti kalau backup gagal. Setelah itu ia menarik image sesuai pin baru, menjalankan migrasi, membuat ulang service yang berubah, dan memperbarui agent serta gVisor kalau pin-nya berubah. Image lama tidak membatalkan migrasi, jadi kembali ke versi sebelumnya berarti checkout tag lama, restore backup yang baru dibuat, lalu `upgrade.sh --skip-backup`.
 
+### Catatan upgrade: rilis 2026-12-14
+
+Rilis ini memindahkan pin ke API v0.15.0, Console v0.16.0, dan agent v0.23.0, sesuai komponen yang dirilis ke Sakala hosted pada 14 Desember 2026. Caddy, PostgreSQL, Valkey, RustFS, gVisor, dan Railpack frontend (`v0.23.0`) tidak berubah. Dibanding v0.4.0 (API v0.14.0, Console v0.15.0, agent v0.20.0):
+
+- **Pencegahan `dns_error` pada custom domain (`#258`).** Pemeriksaan DNS yang gagal menjawab tidak lagi memicu hitungan 24/72 jam menuju penonaktifan custom domain (hanya relevan bila fitur custom domain diaktifkan).
+- **Fitur Tahap 5 tetap mati di balik flag.** Pencarian log runtime (`SAKALA_RUNTIME_LOG_SEARCH_ENABLED`), pemantauan uptime (`SAKALA_UPTIME_ENABLED`), situs statis tanpa container (`SAKALA_STATIC_FILES_ENABLED`), token API (`SAKALA_API_TOKENS_ENABLED`), serta Sakala Learn tetap bernilai `false` secara default dan tidak dibuka di Console.
+- **Agent v0.23.0.** Memuat dukungan probe kesiapan/uptime (`v0.21.0–v0.23.0`), penanganan situs statis (tetap nonaktif selama `SAKALA_STATIC_FILES_DIR` tidak diisi), dan SHA256SUMS terverifikasi.
+
+Tidak ada env wajib baru dan tidak ada syarat Docker baru. `upgrade.sh` membackup, menjalankan migrasi API v0.15.0 (penambahan kolom `deployments.commit_pinned`, `deployments.config_snapshot`, `deployments.serving_mode`, kolom log runtime & tabel `project_runtime_log_days` serta `project_uptime_*`, kolom pengecekan domain, dan kolom `personal_access_tokens`), memasang ulang binary `sakala-agent v0.23.0`, membangun ulang image sandbox Railpack, lalu membuat ulang container API dan Console.
+
+```bash
+grep SAKALA_LEGAL_PRIVACY_NOTICE_VERSION /etc/sakala/secrets/api.env   # tetap privasi-v1
+sakala-agent --version                                                 # sakala-agent 0.23.0
+```
+
 ### Catatan upgrade: rilis 2026-12-07
 
 Rilis ini memindahkan pin ke API v0.14.0 dan Console v0.15.0, rilis yang sama dengan Sakala hosted sejak 7 Desember 2026. Agent tetap v0.20.0, dan Caddy, PostgreSQL, Valkey, RustFS, gVisor, serta Railpack frontend tidak berubah. Dibanding rilis 2026-11-30 (v0.3.0):
