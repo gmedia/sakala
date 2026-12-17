@@ -126,8 +126,8 @@ Rilis keamanan ini hanya memindahkan pin API ke v0.15.1. Console tetap v0.16.0 d
 Tidak ada migrasi baru, env wajib baru, atau syarat Docker baru. `upgrade.sh` membackup, menarik image API baru, lalu membuat ulang container yang memakainya (`api`, `api-web`, `reverb`, `queue`, dan `scheduler`). Console, agent, dan gVisor tidak dipasang ulang karena pin-nya tidak berubah.
 
 ```bash
-grep SAKALA_API_VERSION /opt/sakala/versions.env                       # v0.15.1
-grep SAKALA_LEGAL_PRIVACY_NOTICE_VERSION /etc/sakala/secrets/api.env   # tetap privasi-v1
+grep SAKALA_API_VERSION /opt/sakala/versions.env                            # v0.15.1
+sudo grep SAKALA_LEGAL_PRIVACY_NOTICE_VERSION /etc/sakala/secrets/api.env   # tetap privasi-v1
 ```
 
 ### Catatan upgrade: rilis 2026-12-14
