@@ -216,7 +216,18 @@ check_migrations() {
         pass "the API image did not change, so no migration ran and none is pending ($ran)"
         return
     fi
-    [ "$ran" -gt "$migrations" ] || fail "No migration ran during the upgrade ($ran before and after)."
+    # A new API image without new migrations (a dependency-only patch such as
+    # v0.15.1): "none pending" is the whole check once the api container is shown
+    # to run the new image, so migrate:status above read the new image's files.
+    if [ "$ran" -eq "$migrations" ]; then
+        local running
+        running=$(docker inspect --format '{{.Config.Image}}' "$(sc ps -q api)")
+        [ "$running" = "$(pin "$to_sha" SAKALA_API_IMAGE)" ] ||
+            fail "No migration ran during the upgrade ($ran before and after), and api runs $running, not the new pin."
+        pass "the new API image brings no migration, none is pending ($ran)"
+        return
+    fi
+    [ "$ran" -gt "$migrations" ] || fail "Migrations went from $migrations to $ran during the upgrade."
     pass "$((ran - migrations)) migration(s) ran, none pending:"
     sql "select migration from migrations order by id offset $migrations" | sed 's/^/       /'
 }
